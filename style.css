@@ -1,0 +1,549 @@
+/* Colors and fonts used all over the page, kept in one place so they're easy to change. */
+:root {
+    --paper: #f2ede2;
+    --paper-dark: #e6dfcf;
+    --ink: #1d1b17;
+    --ink-soft: #5c564b;
+    --red: #b3261e;
+    --sun: #e0a100;
+    --headline: "Markazi Text", "Vazirmatn", serif;
+    --body: "Vazirmatn", Tahoma, sans-serif;
+}
+
+/* Basic reset. border-box means padding and borders are included in the width. */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* The hidden attribute should always win, even over elements that use display: flex or grid. */
+[hidden] {
+    display: none !important;
+}
+
+/* Newsprint colored background with dark ink text. */
+body {
+    font-family: var(--body);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+}
+
+/* Center column of the page. */
+.page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 28px 18px 56px;
+}
+
+/* Title area, styled like the name of a newspaper with a double line under it. */
+.masthead {
+    position: relative;
+    text-align: center;
+    padding-bottom: 10px;
+    margin-bottom: 22px;
+    border-bottom: 5px double var(--ink);
+}
+
+/* The title uses the serif headline font and is quite large. */
+.masthead h1 {
+    font-family: var(--headline);
+    font-size: 3.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* °C/°F switch, pinned to the left side of the masthead. ltr so it reads °C and not C°. */
+.unit-toggle {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    direction: ltr;
+    font-family: var(--body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+}
+
+/* The unit that is currently active is drawn in red. */
+.unit-toggle .active {
+    color: var(--red);
+}
+
+/* Invert colors on hover. */
+.unit-toggle:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+/* Search box and button side by side. */
+.search {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+}
+
+/* The input only has a thick bottom line, like a blank line on a printed form. */
+.search-input {
+    flex: 1;
+    min-width: 0; /* lets the input shrink on narrow phones instead of pushing the page wider */
+    font-family: var(--body);
+    font-size: 1.05rem;
+    padding: 8px 4px;
+    border: none;
+    border-bottom: 3px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+}
+
+/* Red line instead of the browser's focus outline. */
+.search-input:focus {
+    outline: none;
+    border-bottom-color: var(--red);
+}
+
+/* Solid black button with the magnifier icon and the text. */
+.search-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--body);
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 8px 20px;
+    border: 3px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    cursor: pointer;
+}
+
+/* Red background on hover. */
+.search-button:hover {
+    background: var(--red);
+    border-color: var(--red);
+}
+
+/* While waiting for a response the button is disabled, so it gets faded. */
+.search-button:disabled {
+    opacity: 0.45;
+    cursor: progress;
+}
+
+/* Size of the small icons inside buttons. They are line drawings that take the text color. */
+.btn-icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+}
+
+/* Recent cities as a row of small buttons that wraps when there are many. */
+.recent {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+/* One recent city. Looks like a small boxed label. */
+.recent button {
+    font-family: var(--body);
+    font-size: 0.85rem;
+    padding: 2px 12px;
+    border: 1.5px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+/* Filled with ink on hover. */
+.recent button:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+/* Message area. A thick bar on the right side marks it as a note. */
+.message {
+    margin-top: 18px;
+    padding: 10px 14px;
+    border-right: 6px solid var(--ink);
+    background: var(--paper-dark);
+}
+
+/* Errors use the red bar and red text. */
+.message.error {
+    border-right-color: var(--red);
+    color: var(--red);
+}
+
+/* List of matching cities. Numbered with Persian digits. */
+.results {
+    list-style: persian;
+    list-style-position: inside;
+    margin-top: 14px;
+    border: 2px solid var(--ink);
+    background: #faf7f0;
+}
+
+/* Each city is a row with a dotted line between rows. */
+.results li {
+    padding: 10px 14px;
+    border-bottom: 1px dashed var(--ink-soft);
+    cursor: pointer;
+}
+
+/* No line under the last row. */
+.results li:last-child {
+    border-bottom: none;
+}
+
+/* Highlight the row under the mouse. */
+.results li:hover {
+    background: var(--paper-dark);
+}
+
+/* Province and country are gray and a bit smaller than the city name. */
+.results .where {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+}
+
+/* The big current weather card. Night is the default look: dark ink background with paper colored text.
+   --surface is the card background, the weather icons use it to fill the cloud shapes. */
+.current {
+    --surface: var(--ink);
+    position: relative;
+    margin-top: 26px;
+    padding: 26px 28px;
+    border: 3px solid var(--ink);
+    background: var(--surface);
+    color: var(--paper);
+    box-shadow: 8px 8px 0 var(--red);
+}
+
+/* Day look. JavaScript only adds or removes the "day" class; all the colors live here. */
+.current.day {
+    --surface: #fff6d6;
+    color: var(--ink);
+    box-shadow: 8px 8px 0 var(--ink);
+}
+
+/* City and country line with a thin rule under it. */
+.place-name {
+    font-family: var(--headline);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    padding-bottom: 6px;
+    border-bottom: 1px solid currentColor;
+}
+
+/* Temperature text on one side, big icon on the other. */
+.current-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin: 14px 0 18px;
+}
+
+/* Very large temperature in the headline font. ltr so "-3°C" isn't shown as "3°C-". */
+.temp-now {
+    font-family: var(--headline);
+    font-size: 5.5rem;
+    font-weight: 700;
+    line-height: 1;
+    direction: ltr;
+    text-align: right;
+}
+
+/* Persian description of the weather under the temperature. */
+.condition {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-top: 6px;
+}
+
+/* Box for the big weather icon. */
+.current-icon {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+}
+
+/* Shared rules for every weather icon. They are line drawings in the current text color;
+   the "solid" parts (cloud bodies) are filled with the card color so they hide what's behind them. */
+.wx {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Cloud bodies get the background color of the card they sit on. */
+.wx .solid {
+    fill: var(--surface);
+}
+
+/* The sun and the lightning bolt are the only colored parts of the icons. */
+.wx .sun {
+    stroke: var(--sun);
+}
+
+/* Lightning bolt is filled. */
+.wx .bolt {
+    stroke: var(--sun);
+    fill: var(--sun);
+}
+
+/* Feels like, humidity and wind as three columns separated by vertical lines. */
+.details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid currentColor;
+}
+
+/* One column. The line between columns is on the inline start side. */
+.details > div {
+    padding: 10px 14px 0;
+}
+
+/* Vertical separator before the second and third columns. */
+.details > div + div {
+    border-right: 1px solid currentColor;
+}
+
+/* Label with its small icon. */
+.details dt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* The small label icons. */
+.details dt svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* The value itself. isolate + ltr keeps "6.4 km/h" and "-3°C" in the right order inside rtl text. */
+.details dd {
+    font-family: var(--headline);
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.3;
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: right;
+}
+
+/* Small note that says the data came from the cache and how old it is. */
+.data-age {
+    margin-top: 16px;
+    font-size: 0.8rem;
+    opacity: 0.75;
+}
+
+/* Red "old data" stamp in the top left corner of the card, slightly rotated like a rubber stamp. */
+.stale-label {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    padding: 0 10px;
+    border: 2px solid var(--red);
+    color: var(--red);
+    background: var(--paper);
+    font-size: 0.85rem;
+    font-weight: 700;
+    transform: rotate(-4deg);
+}
+
+/* Seven forecast cards in a single row on wide screens.
+   minmax(0, 1fr) lets the columns get narrow instead of overflowing the page. */
+.forecast {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 30px;
+}
+
+/* One day. White-ish box with an ink border and a small hard shadow. */
+.day-card {
+    --surface: #faf7f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 4px;
+    border: 2px solid var(--ink);
+    background: var(--surface);
+    box-shadow: 3px 3px 0 var(--ink);
+    text-align: center;
+}
+
+/* The first card (today) is inverted so it stands out. */
+.day-card:first-child {
+    --surface: var(--ink);
+    color: var(--paper);
+    box-shadow: 3px 3px 0 var(--red);
+}
+
+/* Day name in bold (it's an h3, so the size is reset to normal text). */
+.day-name {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Box for the small weather icon. */
+.day-icon {
+    width: 48px;
+    height: 48px;
+}
+
+/* Max and min. Allowed to wrap into two lines when the card is narrow. ltr for the minus sign. */
+.day-temps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 6px;
+    direction: ltr;
+}
+
+/* Max temperature is bigger and bold. */
+.day-temps .hi {
+    font-weight: 700;
+}
+
+/* Min temperature is lighter. */
+.day-temps .lo {
+    opacity: 0.6;
+}
+
+/* Chance of rain with a small drop icon. */
+.day-rain {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    direction: ltr;
+    font-size: 0.85rem;
+}
+
+/* The drop icon next to the rain percentage. */
+.day-rain svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+/* Phones (narrower than 600px): smaller title, and the cards stack under each other with no horizontal scroll. */
+@media (max-width: 599px) {
+    /* Smaller title so it fits on one line. */
+    .masthead h1 {
+        font-size: 2.4rem;
+    }
+
+    /* The unit button goes under the title instead of next to it. */
+    .masthead {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Not pinned to the side anymore. */
+    .unit-toggle {
+        position: static;
+        transform: none;
+    }
+
+    /* A bit less padding in the search button so the input keeps enough room. */
+    .search-button {
+        padding: 8px 14px;
+    }
+
+    /* Less padding and a smaller shadow on the main card. */
+    .current {
+        padding: 20px 18px;
+        box-shadow: 5px 5px 0 var(--red);
+    }
+
+    /* Same smaller shadow for the day version. */
+    .current.day {
+        box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    /* Smaller temperature. */
+    .temp-now {
+        font-size: 4rem;
+    }
+
+    /* Smaller weather icon on the main card. */
+    .current-icon {
+        width: 86px;
+        height: 86px;
+    }
+
+    /* The three details go under each other. */
+    .details {
+        grid-template-columns: 1fr;
+    }
+
+    /* Each detail becomes one row: label on one side, value on the other. */
+    .details > div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+    }
+
+    /* Horizontal lines instead of vertical ones between the rows. */
+    .details > div + div {
+        border-right: none;
+        border-top: 1px solid currentColor;
+    }
+
+    /* One card per row. */
+    .forecast {
+        grid-template-columns: 1fr;
+    }
+
+    /* Inside a card, everything sits in one line. */
+    .day-card {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 6px 14px;
+    }
+
+    /* Fixed width for the day name so the icons line up. */
+    .day-name {
+        width: 84px;
+        text-align: right;
+    }
+
+    /* Smaller icon in the row layout. */
+    .day-icon {
+        width: 38px;
+        height: 38px;
+    }
+}
