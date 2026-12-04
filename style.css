@@ -1,7 +1,7 @@
 /* Colors and fonts used all over the page, kept in one place so they're easy to change. */
 :root {
-    --paper: #f2ede2;
-    --paper-dark: #e6dfcf;
+    --paper: #e4e9ec;
+    --paper-dark: #d3dbe0;
     --ink: #1d1b17;
     --ink-soft: #5c564b;
     --red: #b3261e;
@@ -22,7 +22,7 @@
     display: none !important;
 }
 
-/* Newsprint colored background with dark ink text. */
+/* Cool blue-grey background, like the paper of a weather map, with dark ink text. */
 body {
     font-family: var(--body);
     background: var(--paper);
@@ -190,7 +190,7 @@ body {
     list-style-position: inside;
     margin-top: 14px;
     border: 2px solid var(--ink);
-    background: #faf7f0;
+    background: #f7f9fa;
 }
 
 /* Each city is a row with a dotted line between rows. */
@@ -388,7 +388,7 @@ body {
 
 /* One day. White-ish box with an ink border and a small hard shadow. */
 .day-card {
-    --surface: #faf7f0;
+    --surface: #f7f9fa;
     display: flex;
     flex-direction: column;
     align-items: center;
